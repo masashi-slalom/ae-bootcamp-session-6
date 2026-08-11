@@ -130,7 +130,7 @@ describe('TodoCard overdue indicator', () => {
   it('shows the Overdue label and danger-colored due date for an incomplete past-due todo', () => {
     render(<TodoCard todo={mockTodo} {...mockHandlers} isLoading={false} />);
 
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
     expect(screen.getByText(/Due:/)).toHaveClass('overdue');
   });
 
@@ -138,24 +138,24 @@ describe('TodoCard overdue indicator', () => {
     const completedTodo = { ...mockTodo, completed: 1 };
     render(<TodoCard todo={completedTodo} {...mockHandlers} isLoading={false} />);
 
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
   });
 
   it('does not show the overdue indicator for a todo due today or in the future', () => {
     const dueToday = { ...mockTodo, dueDate: '2026-08-11' };
     const { rerender } = render(<TodoCard todo={dueToday} {...mockHandlers} isLoading={false} />);
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
 
     const dueFuture = { ...mockTodo, dueDate: '2026-08-12' };
     rerender(<TodoCard todo={dueFuture} {...mockHandlers} isLoading={false} />);
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
   });
 
   it('does not show the overdue indicator when no due date is set', () => {
     const todoNoDate = { ...mockTodo, dueDate: null };
     render(<TodoCard todo={todoNoDate} {...mockHandlers} isLoading={false} />);
 
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
   });
 });
 
@@ -179,36 +179,36 @@ describe('TodoCard overdue indicator updates after edits', () => {
   it('removes the overdue indicator immediately when the due date is edited to the future', () => {
     const overdueTodo = { id: 1, title: 'Test Todo', dueDate: '2026-08-10', completed: 0 };
     const { rerender } = render(<TodoCard todo={overdueTodo} {...mockHandlers} isLoading={false} />);
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
 
     rerender(<TodoCard todo={{ ...overdueTodo, dueDate: '2026-08-12' }} {...mockHandlers} isLoading={false} />);
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
   });
 
   it('shows the overdue indicator immediately when the due date is edited to the past', () => {
     const futureTodo = { id: 1, title: 'Test Todo', dueDate: '2026-08-12', completed: 0 };
     const { rerender } = render(<TodoCard todo={futureTodo} {...mockHandlers} isLoading={false} />);
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
 
     rerender(<TodoCard todo={{ ...futureTodo, dueDate: '2026-08-10' }} {...mockHandlers} isLoading={false} />);
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
   });
 
   it('removes the overdue indicator immediately when marked complete', () => {
     const overdueTodo = { id: 1, title: 'Test Todo', dueDate: '2026-08-10', completed: 0 };
     const { rerender } = render(<TodoCard todo={overdueTodo} {...mockHandlers} isLoading={false} />);
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
 
     rerender(<TodoCard todo={{ ...overdueTodo, completed: 1 }} {...mockHandlers} isLoading={false} />);
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
   });
 
   it('shows the overdue indicator again when marked incomplete', () => {
     const completedOverdueTodo = { id: 1, title: 'Test Todo', dueDate: '2026-08-10', completed: 1 };
     const { rerender } = render(<TodoCard todo={completedOverdueTodo} {...mockHandlers} isLoading={false} />);
-    expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
 
     rerender(<TodoCard todo={{ ...completedOverdueTodo, completed: 0 }} {...mockHandlers} isLoading={false} />);
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
   });
 });

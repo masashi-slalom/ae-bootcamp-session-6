@@ -258,7 +258,7 @@ describe('Overdue indicator integration (US1 & US2)', () => {
     await waitFor(() => {
       expect(screen.getByText('Overdue Task')).toBeInTheDocument();
     });
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText('Edit "Overdue Task"'));
     fireEvent.change(screen.getByLabelText('Edit due date'), { target: { value: tomorrow } });
@@ -274,7 +274,7 @@ describe('Overdue indicator integration (US1 & US2)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
-      expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
     });
   });
 
@@ -284,7 +284,7 @@ describe('Overdue indicator integration (US1 & US2)', () => {
     await waitFor(() => {
       expect(screen.getByText('Overdue Task')).toBeInTheDocument();
     });
-    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
 
     server.use(
       rest.patch('/api/todos/:id/toggle', (req, res, ctx) => {
@@ -297,7 +297,7 @@ describe('Overdue indicator integration (US1 & US2)', () => {
     fireEvent.click(screen.getAllByRole('checkbox')[0]);
 
     await waitFor(() => {
-      expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
     });
   });
 });

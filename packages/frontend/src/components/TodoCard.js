@@ -124,7 +124,7 @@ function TodoCard({ todo, onToggle, onEdit, onDelete, isLoading }) {
         {todo.dueDate && (
           <p className={`todo-due-date ${overdue ? 'overdue' : ''}`}>
             Due: {formatDate(todo.dueDate)}
-            {overdue && <span className="overdue-label"> (Overdue)</span>}
+            {overdue && <span className="overdue-label"> Overdue</span>}
           </p>
         )}
       </div>
