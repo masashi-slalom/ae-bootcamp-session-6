@@ -233,3 +233,71 @@ describe('App Component', () => {
     expect(localStorage.getItem('todoAppTheme')).toBe('light');
   });
 });
+
+describe('Overdue indicator integration (US1 & US2)', () => {
+  const toISODate = (date) => date.toISOString().slice(0, 10);
+  const yesterday = toISODate(new Date(Date.now() - 24 * 60 * 60 * 1000));
+  const tomorrow = toISODate(new Date(Date.now() + 24 * 60 * 60 * 1000));
+
+  beforeEach(() => {
+    server.use(
+      rest.get('/api/todos', (req, res, ctx) => {
+        return res(
+          ctx.status(200),
+          ctx.json([
+            { id: 1, title: 'Overdue Task', dueDate: yesterday, completed: 0, createdAt: '2025-11-01T00:00:00Z' }
+          ])
+        );
+      })
+    );
+  });
+
+  test('shows the overdue indicator for a past-due todo, then clears it when the due date is edited to the future', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Overdue Task')).toBeInTheDocument();
+    });
+    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText('Edit "Overdue Task"'));
+    fireEvent.change(screen.getByLabelText('Edit due date'), { target: { value: tomorrow } });
+
+    server.use(
+      rest.put('/api/todos/:id', (req, res, ctx) => {
+        return res(ctx.status(200), ctx.json({
+          id: 1, title: 'Overdue Task', dueDate: tomorrow, completed: 0, createdAt: '2025-11-01T00:00:00Z'
+        }));
+      })
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    });
+  });
+
+  test('removes the overdue indicator immediately when a past-due todo is marked complete', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Overdue Task')).toBeInTheDocument();
+    });
+    expect(screen.getByText('(Overdue)')).toBeInTheDocument();
+
+    server.use(
+      rest.patch('/api/todos/:id/toggle', (req, res, ctx) => {
+        return res(ctx.status(200), ctx.json({
+          id: 1, title: 'Overdue Task', dueDate: yesterday, completed: 1, createdAt: '2025-11-01T00:00:00Z'
+        }));
+      })
+    );
+
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+
+    await waitFor(() => {
+      expect(screen.queryByText('(Overdue)')).not.toBeInTheDocument();
+    });
+  });
+});
