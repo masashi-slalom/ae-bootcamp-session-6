@@ -6,6 +6,12 @@
 
 **Status**: Draft
 
+## Clarifications
+
+### Session 2026-08-11
+
+- Q: What should the overdue indicator look like on a todo card? → A: Combine a red (Danger color) due-date text style AND an explicit "Overdue" text label — not relying on color alone, for accessibility.
+
 **Input**: User description: "# Support for Overdue Todo Items
 
 ## User Story
@@ -38,7 +44,8 @@ only incomplete todos with a past due date show the overdue indicator.
 
 1. **Given** an incomplete todo with a due date earlier than today, **When**
    the user views the todo list, **Then** the todo displays a visually
-   distinct overdue indicator.
+   distinct overdue indicator combining a red (Danger color) due-date style
+   with an explicit "Overdue" text label.
 2. **Given** a completed todo with a due date earlier than today, **When**
    the user views the todo list, **Then** the todo does NOT display an
    overdue indicator.
@@ -109,7 +116,9 @@ without reloading the page.
   requiring a page reload, when a user edits a todo's due date.
 - **FR-007**: System MUST update the overdue indicator immediately, without
   requiring a page reload, when a user toggles a todo's completion status.
-- **FR-008**: The overdue indicator MUST be visually consistent with the
+- **FR-008**: The overdue indicator MUST combine the existing Danger color
+  (applied to the due date text) with an explicit "Overdue" text label, so the
+  indicator does not rely on color alone and remains consistent with the
   application's existing design system (colors, spacing, and component
   patterns).
 
